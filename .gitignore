@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.env
+
+# Data and Models (Too big for standard Git)
+data/
+adapters/
+fused_model/
+mobile_model/
+*.tflite
+*.mlpackage
+*.bin
+
+# MLX
+.mlx_lm/
+mlx_lm_cache/
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
