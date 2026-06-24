@@ -1,7 +1,7 @@
 [project]
 name = "functiongemma-mlx-finetune"
 version = "0.1.0"
-description = "Fine-tune FunctionGemma-270m on Mac with MLX and uv"
+description = "Fine-tune FunctionGemma-270m with MLX"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -16,9 +16,49 @@ dependencies = [
     "ai-edge-torch>=0.7.2",
     "accelerate>=1.13.0",
     "litert-torch>=0.9.0",
+    "matplotlib",
+    "marimo",
 ]
 
 [dependency-groups]
 dev = [
-    "pytest",
+    "pytest>=8.0.0",
+    "ruff>=0.3.0",
+    "pylint>=3.0.0",
+    "radon>=6.0.0",
+    "bandit>=1.7.0",
 ]
+
+[tool.marimo.runtime]
+pythonpath = ["."]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.pyright]
+extraPaths = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+format.preview = true
+
+[tool.ruff.lint]
+# E: Pycodestyle (Style), F: Pyflakes (Bugs), B: Bugbear (Smells), I: Isort (Imports), S: Bandit (Security), 
+# ISC: Implicit String Concatenation, PLC0415: import-outside-toplevel
+select = ["E", "F", "B", "I", "S", "ISC", "PLC0415"]
+fixable = ["ALL"]
+
+[tool.ruff.lint.per-file-ignores]
+# Deactivate PLC0415 (import-outside-toplevel) for Marimo notebooks / exploration files where local imports are idiomatic
+"src/exploration/**/*.py" = ["PLC0415"]
+# Deactivate "assert" for tests
+"tests/**/*.py" = ["S101"]
+
+[tool.pylint.MASTER]
+ignore-paths = '^src/exploration/.*$'
+
+[tool.bandit]
+skips = ["B311"]

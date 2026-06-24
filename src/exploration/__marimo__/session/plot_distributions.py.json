@@ -1,0 +1,72 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.23.8",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "14142886902e575355bcf8fdcaad72d9",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "No module named 'src'",
+          "traceback": null
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">&quot;/var/folders/bd/dj_gsmld5s3_d1yfrn0lf2vc0000gn/T/marimo_70432/__marimo__cell_Hbol_.py&quot;</span>, line <span class=\"m\">3</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">src.exploration.analyzer</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">DistributionAnalyzer</span>\n<span class=\"gr\">ModuleNotFoundError</span>: <span class=\"n\">No module named &#39;src&#39;</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "c92025431b4c66072ab648a20ff5c967",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"fine-tuning-verb-parameter-distributions\">\ud83d\udcc8 Fine-Tuning Verb &amp; Parameter Distributions</h1>\n<span class=\"paragraph\">Analyze, aggregate, and visualize the frequencies of verbs and active parameters inside the prepared JSONL fine-tuning dataset files.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "3f6f71e763ca7608291dc192fe72007d",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "c2394f22f98daa98d7b54a7622aa9f38",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "f731affa948d7903f34bc599d4de1b04",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "601d855227de9037d5acab09442b0876",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "d01c1811022ce5618a1881c8fb7e3edc",
+      "outputs": [],
+      "console": []
+    }
+  ]
+}

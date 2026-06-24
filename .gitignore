@@ -6,10 +6,11 @@ __pycache__/
 .env
 
 # Data and Models (Too big for standard Git)
-data/
-adapters/
-fused_model/
-mobile_model/
+/data/
+/adapters*/
+/fused_model/
+/fused_model_bak/
+/mobile_model/
 *.tflite
 *.mlpackage
 *.bin
@@ -22,3 +23,7 @@ mlx_lm_cache/
 .vscode/
 .idea/
 .DS_Store
+
+# Linter & Tester Caches
+.ruff_cache/
+.pytest_cache/
