@@ -1,7 +1,10 @@
 import argparse
+import json
+import os
 import types
 
 from mlx_lm import lora
+from mlx_lm.tuner.callbacks import TrainingCallback
 
 LORA_CONFIG_DEFAULTS = {
     "model": "google/functiongemma-270m-it",
@@ -47,6 +50,38 @@ LORA_CONFIG_DEFAULTS = {
 }
 
 
+class MetricsLoggerCallback(TrainingCallback):
+    """Callback to log training and validation metrics to a JSONL file."""
+
+    def __init__(self, log_file_path: str):
+        self.log_file_path = log_file_path
+        os.makedirs(os.path.dirname(log_file_path), exist_ok=True)
+        # Clear previous metrics log if exists
+        if os.path.exists(log_file_path):
+            os.remove(log_file_path)
+
+    def on_train_loss_report(self, train_info: dict):
+        data = {
+            "type": "train",
+            "iteration": train_info.get("iteration"),
+            "loss": train_info.get("loss"),
+            "learning_rate": train_info.get("learning_rate"),
+            "epoch": train_info.get("epoch"),
+            "step_time": train_info.get("step_time"),
+        }
+        with open(self.log_file_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(data) + "\n")
+
+    def on_val_loss_report(self, val_info: dict):
+        data = {
+            "type": "val",
+            "iteration": val_info.get("iteration"),
+            "loss": val_info.get("loss"),
+        }
+        with open(self.log_file_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(data) + "\n")
+
+
 def _get_lora_args() -> types.SimpleNamespace:
     """Constructs the exact training configuration namespace for MLX LoRA training.
 
@@ -60,10 +95,14 @@ def _get_lora_args() -> types.SimpleNamespace:
     """
     parser = argparse.ArgumentParser()
     parser.add_argument("--adapter-path", type=str, default="adapters")
+    parser.add_argument("--data-dir", type=str, default="data")
+    parser.add_argument("--iters", type=int, default=4350)
     parsed = parser.parse_args()
 
     cfg = dict(LORA_CONFIG_DEFAULTS)
     cfg["adapter_path"] = parsed.adapter_path
+    cfg["data"] = parsed.data_dir
+    cfg["iters"] = parsed.iters
     return types.SimpleNamespace(**cfg)
 
 
@@ -77,7 +116,12 @@ def main() -> None:
     print(f"Model: {args.model}")
     print(f"Masking Prompt: {args.mask_prompt}")
     print(f"Adapter Path: {args.adapter_path}")
-    lora.run(args)
+
+    log_file = os.path.join(args.adapter_path, "metrics.jsonl")
+    callback = MetricsLoggerCallback(log_file)
+    print(f"📈 Logging metrics to {log_file}")
+
+    lora.run(args, training_callback=callback)
 
 
 if __name__ == "__main__":

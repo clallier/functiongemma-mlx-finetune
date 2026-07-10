@@ -9,7 +9,6 @@ __pycache__/
 /data/
 /adapters*/
 /fused_model/
-/fused_model_bak/
 /mobile_model/
 *.tflite
 *.mlpackage

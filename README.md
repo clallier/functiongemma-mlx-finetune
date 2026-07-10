@@ -1,6 +1,6 @@
 # FunctionGemma-270M MLX Fine-tuning 🏜️🦾
 
-This repository contains a complete pipeline to fine-tune **functiongemma-270m-it** for high-performance function calling on Apple Silicon using the **MLX** framework. The model is specifically optimized for mobile actions and exported for cross-platform use in **Kotlin Multiplatform (KMP)** apps.
+This repository contains a complete pipeline to fine-tune **functiongemma-270m-it** for high-performance function calling on Apple Silicon using the **MLX** framework. The model is specifically optimized for mobile actions.
 
 ## 📊 Performance Results
 | Metric | Result |

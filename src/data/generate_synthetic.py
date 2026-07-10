@@ -21,50 +21,24 @@ from src.data.row_builder import build_structured_row
 # ---------------------------------------------------------------------------
 
 GAMES = [
-    "candy crush",
-    "subway surfers",
-    "clash of clans",
-    "pubg mobile",
-    "minecraft",
-    "angry birds",
-    "roblox",
-    "among us",
-    "genshin impact",
-    "temple run",
-    "trivia crack",
-    "words with friends",
-    "sudoku",
-    "chess master",
-    "monopoly go",
-    "pokemon go",
-    "solitaire",
+    "candy crush", "subway surfers", "clash of clans", "pubg mobile", "minecraft",
+    "angry birds", "roblox", "among us", "genshin impact", "temple run",
+    "trivia crack", "words with friends", "sudoku", "chess master", "monopoly go",
+    "pokemon go", "solitaire", "fortnite", "hearthstone", "temple run 2",
+    "angry birds 2", "monopoly", "tetris", "fruit ninja", "pac-man",
+    "crossy road", "plants vs zombies", "doodle jump", "hill climb racing", "clash royale",
+    "brawl stars", "apex legends", "call of duty mobile", "mortal kombat", "asphalt 9",
+    "real racing 3", "need for speed"
 ]
 
 APPS = [
-    "instagram",
-    "youtube",
-    "spotify",
-    "netflix",
-    "whatsapp",
-    "google maps",
-    "chrome",
-    "tiktok",
-    "twitter",
-    "uber",
-    "doordash",
-    "slack",
-    "zoom",
-    "gmail",
-    "outlook",
-    "safari",
-    "discord",
-    "pinterest",
-    "reddit",
-    "linkedin",
-    "airbnb",
-    "tripadvisor",
-    "hulu",
-    "disney plus",
+    "instagram", "youtube", "spotify", "netflix", "whatsapp", "google maps",
+    "chrome", "tiktok", "twitter", "uber", "doordash", "slack", "zoom",
+    "gmail", "outlook", "safari", "discord", "pinterest", "reddit", "linkedin",
+    "airbnb", "tripadvisor", "hulu", "disney plus", "telegram", "signal",
+    "viber", "skype", "teams", "trello", "asana", "notion", "evernote",
+    "keep", "dropbox", "drive", "onedrive", "box", "tumblr", "medium",
+    "quora", "wikipedia", "amazon", "ebay", "aliexpress", "shein", "temu"
 ]
 
 CITIES = [
@@ -96,17 +70,15 @@ CITIES = [
 ]
 
 QUERIES = [
-    "best coffee shops nearby",
-    "weather tomorrow morning",
-    "how to bake sourdough",
-    "distance to public library",
-    "latest news on artificial intelligence",
-    "restaurants with vegetarian options",
-    "upcoming movie releases",
-    "train schedule to downtown",
-    "how many calories in an apple",
-    "definition of ephemeral",
-    "historical facts about ancient egypt",
+    "best coffee shops nearby", "weather tomorrow morning", "how to bake sourdough",
+    "distance to public library", "latest news on artificial intelligence",
+    "restaurants with vegetarian options", "upcoming movie releases",
+    "train schedule to downtown", "how many calories in an apple", "definition of ephemeral",
+    "historical facts about ancient egypt", "quantum computing basics", "how to tie a tie",
+    "local recycling guidelines", "best movies of 2025", "eiffel tower height",
+    "caffeine content of green tea", "how to write a cover letter", "git branching strategy",
+    "python decorator examples", "capital of australia", "history of space exploration",
+    "gardening tips for beginners", "easy dinner recipes", "meditation techniques"
 ]
 
 SUBJECTS = [
@@ -131,36 +103,18 @@ MESSAGES = [
 ]
 
 FIRST_NAMES = [
-    "James",
-    "Mary",
-    "John",
-    "Patricia",
-    "Robert",
-    "Jennifer",
-    "Michael",
-    "Elizabeth",
-    "William",
-    "Linda",
-    "David",
-    "Barbara",
-    "Richard",
-    "Susan",
+    "James", "Mary", "John", "Patricia", "Robert", "Jennifer", "Michael",
+    "Elizabeth", "William", "Linda", "David", "Barbara", "Richard", "Susan",
+    "Joseph", "Jessica", "Thomas", "Sarah", "Charles", "Karen", "Christopher",
+    "Nancy", "Daniel", "Lisa", "Matthew", "Betty", "Anthony", "Margaret",
+    "Mark", "Sandra", "Donald", "Ashley", "Steven", "Kimberly", "Paul", "Emily"
 ]
 
 LAST_NAMES = [
-    "Smith",
-    "Johnson",
-    "Williams",
-    "Brown",
-    "Jones",
-    "Garcia",
-    "Miller",
-    "Davis",
-    "Rodriguez",
-    "Martinez",
-    "Hernandez",
-    "Lopez",
-    "Gonzalez",
+    "Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller",
+    "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Wilson",
+    "Anderson", "Thomas", "Taylor", "Moore", "Jackson", "Martin", "Lee",
+    "Perez", "Thompson", "White", "Harris", "Sanchez", "Clark", "Ramirez"
 ]
 
 ALARM_TITLES = [
@@ -294,9 +248,9 @@ TEMPLATES = [
         "verb": "create",
         "kind": "calendar_event",
         "templates": [
-            ("Create a calendar event titled {title} for tomorrow at noon", {"title": True}),
-            ("Add event {title} to my calendar schedule", {"title": True}),
-            ("Schedule a new appointment called {title}", {"title": True}),
+            ("Create a calendar event titled {title} for {datetime}", {"title": True, "datetime": True}),
+            ("Add event {title} to my calendar schedule for {datetime}", {"title": True, "datetime": True}),
+            ("Schedule a new appointment called {title} at {datetime}", {"title": True, "datetime": True}),
         ],
     },
     {
@@ -317,16 +271,16 @@ TEMPLATES = [
         "verb": "create",
         "kind": "alarm",
         "templates": [
-            ("Set an alarm labeled {title} for 7 AM", {"title": True}),
-            ("Create a morning alarm called {title}", {"title": True}),
+            ("Set an alarm labeled {title} for {datetime}", {"title": True, "datetime": True}),
+            ("Create a morning alarm called {title} at {datetime}", {"title": True, "datetime": True}),
         ],
     },
     {
         "verb": "create",
         "kind": "reminder",
         "templates": [
-            ("Remind me to {title} tonight", {"title": True}),
-            ("Create a reminder to {title}", {"title": True}),
+            ("Remind me to {title} at {datetime}", {"title": True, "datetime": True}),
+            ("Create a reminder to {title} for {datetime}", {"title": True, "datetime": True}),
         ],
     },
     {
@@ -589,6 +543,41 @@ def generate_timestamp() -> tuple[str, str]:
     return dt.strftime("%Y-%m-%dT%H:%M:%S"), dt.strftime("%A")
 
 
+def generate_relative_datetime(ref_dt_str: str) -> tuple[str, str]:
+    """Generates a relative human-readable datetime query string and its exact target ISO datetime."""
+    ref_dt = datetime.strptime(ref_dt_str, "%Y-%m-%dT%H:%M:%S")
+
+    options = [
+        (1, 12, 0, "tomorrow at noon", "T12:00:00"),
+        (1, 15, 0, "tomorrow at 3 PM", "T15:00:00"),
+        (2, 9, 0, "in two days at 9 AM", "T09:00:00"),
+        (0, 2, 0, "in two hours", None),
+        (7, 10, 0, "next week at 10 AM", "T10:00:00"),
+    ]
+    # Add day of week offsets
+    weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    target_day_idx = random.randint(0, 6)
+    target_day = weekdays[target_day_idx]
+
+    days_ahead = target_day_idx - ref_dt.weekday()
+    if days_ahead <= 0:
+        days_ahead += 7
+    options.append((days_ahead, 14, 0, f"next {target_day} at 2 PM", "T14:00:00"))
+    options.append((days_ahead, 9, 30, f"next {target_day} at 9:30 AM", "T09:30:00"))
+
+    choice = random.choice(options)
+    days, hours, minutes, query_str, time_str = choice
+
+    target_dt = ref_dt + timedelta(days=days)
+    if time_str is not None:
+        target_dt_str = target_dt.strftime("%Y-%m-%d") + time_str
+    else:
+        target_dt = target_dt.replace(hour=(ref_dt.hour + hours) % 24, minute=(ref_dt.minute + minutes) % 60)
+        target_dt_str = target_dt.strftime("%Y-%m-%dT%H:%M:%S")
+
+    return query_str, target_dt_str
+
+
 def generate_single_row(group: dict) -> dict:
     """Crafts one canonical row based on a selected template group configuration.
 
@@ -613,11 +602,23 @@ def generate_single_row(group: dict) -> dict:
     kind = group["kind"]
     pattern, slot_config = random.choice(group["templates"])
 
-    slots = {slot: generate_entity(slot) for slot in slot_config}
-    query = pattern.format(**slots)
     dt, day = generate_timestamp()
 
-    calls = [{"verb": verb, "kind": kind, "mapped_args": slots}]
+    # Handle datetime slots specially
+    slots = {}
+    target_args = {}
+    for slot in slot_config:
+        if slot == "datetime":
+            query_val, target_val = generate_relative_datetime(dt)
+            slots["datetime"] = query_val
+            target_args["datetime"] = target_val
+        else:
+            val = generate_entity(slot)
+            slots[slot] = val
+            target_args[slot] = val
+
+    query = pattern.format(**slots)
+    calls = [{"verb": verb, "kind": kind, "mapped_args": target_args}]
     return build_structured_row("synthetic", calls, query, day, dt)
 
 
